@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BTS ARMY Quiz | Nicole</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html">NC<span>.</span></a><nav><a href="index.html">Portfolio</a><a href="scratch.html">Creative page</a></nav></header>
+<section class="page-hero"><p class="eyebrow">A LITTLE INTERACTIVE PROJECT</p><h1>How well do you know BTS?</h1><p>A quick fan quiz. Pick an answer, see how you do, and try again!</p></section>
+<main class="app-shell">
+  <div class="score" id="progress">QUESTION 1 OF 7</div><h2 class="quiz-question" id="question">Loading question…</h2>
+  <div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p>
+  <button class="button next-btn" id="next" type="button" hidden>Next question →</button>
+  <div id="result" hidden><h2 class="quiz-question">You finished!</h2><p id="final-score"></p><button class="button" id="restart" type="button">Play again</button></div>
+  <p style="color:#879287;font-size:.8rem;margin-top:28px">Made as a small JavaScript project. Have fun! 💜</p>
+</main>
+<footer><span>© 2026 Nicole Clark</span><a href="scratch.html">Back to the creative page</a></footer>
+<script>
+const quiz = [
+ {q:"How many members are in BTS?",a:["Five","Six","Seven","Eight"],c:2,why:"BTS is made up of seven members: RM, Jin, SUGA, j-hope, Jimin, V, and Jung Kook."},
+ {q:"What does BTS stand for in Korean?",a:["Beyond The Stars","Bangtan Sonyeondan","Best Team Seven","Bulletproof Talent Squad"],c:1,why:"Bangtan Sonyeondan is commonly translated as Bulletproof Boy Scouts."},
+ {q:"Which album includes the song “Dynamite”?",a:["BE","Map of the Soul: 7","Love Yourself: Answer","Wings"],c:0,why:"Dynamite was included on the 2020 album BE."},
+ {q:"What is the name of BTS's official fandom?",a:["MOA","BLINK","ARMY","CARAT"],c:2,why:"BTS fans are known as ARMY."},
+ {q:"Which member is known by the stage name RM?",a:["Kim Namjoon","Kim Seokjin","Min Yoongi","Jung Hoseok"],c:0,why:"RM's given name is Kim Namjoon."},
+ {q:"Which song includes the lyric-free title “Butter”?",a:["Butter","Spring Day","Black Swan","Run"],c:0,why:"Butter is BTS's bright 2021 English-language single."},
+ {q:"How many members make up BTS's group identity?",a:["Seven","Four","Nine","Five"],c:0,why:"All seven members are an important part of BTS."}
+];
+let index=0,score=0,locked=false;
+const q=document.getElementById('question'), answers=document.getElementById('answers'), feedback=document.getElementById('feedback'), next=document.getElementById('next'), progress=document.getElementById('progress'), result=document.getElementById('result');
+function render(){locked=false;feedback.textContent='';next.hidden=true;result.hidden=true;answers.hidden=false;progress.textContent=`QUESTION ${index+1} OF ${quiz.length}`;q.textContent=quiz[index].q;answers.innerHTML='';quiz[index].a.forEach((answer,i)=>{const b=document.createElement('button');b.type='button';b.textContent=answer;b.addEventListener('click',()=>choose(i));answers.appendChild(b);});}
+function choose(choice){if(locked)return;locked=true;const item=quiz[index];[...answers.children].forEach((b,i)=>{b.disabled=true;if(i===item.c)b.style.borderColor='#78936f';});if(choice===item.c){score++;feedback.textContent='Correct! '+item.why;}else{feedback.textContent='Not quite! '+item.why;}next.hidden=false;next.textContent=index===quiz.length-1?'See my score →':'Next question →';}
+next.addEventListener('click',()=>{index++;if(index<quiz.length){render();}else{q.hidden=true;answers.hidden=true;next.hidden=true;progress.textContent='QUIZ COMPLETE';feedback.textContent='';result.hidden=false;document.getElementById('final-score').textContent=`You got ${score} out of ${quiz.length} correct! ${score===quiz.length?'Perfect score — true ARMY energy!':'Thanks for playing. Give it another try and see if you can beat your score.'}`;}});
+document.getElementById('restart').addEventListener('click',()=>{index=0;score=0;q.hidden=false;render();});render();
+</script></body></html>
